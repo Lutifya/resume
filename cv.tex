@@ -117,7 +117,7 @@
 \Huge{Stefano Quartuccio} \\[7.5pt]
 \href{https://github.com/Lutifya}{\raisebox{-0.05\height}\faGithub\ Lutifya} \ $|$ \ 
 \href{https://www.linkedin.com/in/stefanoquartuccio/}{\raisebox{-0.05\height}\faLinkedin\ stefanoquartuccio} \ $|$ \ 
-\href{https://www.google.com/maps/place/Giussano,+Italy}{\raisebox{-0.05\height}\faGlobe \ Giussano, Italy} \ $|$ \ 
+\href{https://www.google.com/maps/place/Cesate,+Italy}{\raisebox{-0.05\height}\faGlobe \ Cesate, Italy} \ $|$ \ 
 \href{mailto:stefano.quartuccio@outlook.com}{\raisebox{-0.05\height}\faEnvelope \ stefano.quartuccio@outlook.com} \ $|$ \ 
 \href{tel:+393756046195}{\raisebox{-0.05\height}\faMobile \ +39\,375\,604\,6195} \\
 \end{tabularx}
@@ -128,34 +128,29 @@
 
 %Interests/ Keywords/ Summary
 \section{Summary}
-Master's student in Data Science with a strong focus on Artificial Intelligence and Large Language Models. Currently completing a thesis on a RAG-based semantic search engine that includes fine-tuning a 20-billion-parameter language model. Passionate about building robust, efficient, and cutting-edge solutions that combine academic rigor with hands-on software engineering.\\
-Experienced in backend development at Elibra srl., working primarily with Java (8 and 11) and Spring Boot to build and maintain modular services; I follow CI/CD workflows for automated builds and deployments and adopt Test-Driven Development (TDD) with unit and integration tests to ensure code quality.
+Software Engineer with 4+ years of backend experience (Java, Spring Boot, Python) and an MSc in Data Science, now focused on performance optimization of distributed systems on AWS and Kubernetes. At Akamas I build event-driven microservices for Akamas Vivo, a multi-tenant SaaS, and lead AI inference optimization studies, from load-test design and SLO-driven tuning to on-site customer engagements on production GPU clusters. Strong testing culture (TDD, unit and integration tests, CI/CD) and daily use of AI-assisted engineering with Claude Code.
 
 %Experience
 \section{Work Experience}
 
-\begin{joblong}{Software Engineer, Elibra srl.}{May 2022 -- present / Italy}
-\item Legal-tech product company building software that digitizes the legal profession alongside clients, spanning Knowledge Management, advanced Business Intelligence \& Reporting, workflow automation, integrated accounting, PCT e-filing, and more.
-\item Backend development and maintenance within a product company organized in Agile (Scrum) teams.
-\item Daily use of Spring Boot and Maven; primary development in Java 8 and Java 11 for modular microservices in the Elibra product suite.
-\item Strong focus on Test-Driven Development (TDD) and automated testing (unit and integration tests), using test frameworks and libraries to keep code coverage and reliability high.
-\item Follow and contribute to CI/CD workflows (automated builds, pipelines, and deployments) to enable continuous delivery and a reproducible release process.
-\item Full SDLC ownership including Git-based workflows, algorithmic analysis, debugging, and deployment activities.
-\item Managed infrastructure automation with Ansible playbooks and maintained reproducible scenario-based environments for development and testing.
-\item Contribute to the design, development and maintenance of Elibra modules; collaborate with cross-functional teams to integrate features into the platform.
+\begin{joblong}{Software Engineer, Akamas}{Jan 2026 -- present / Milan, Italy}
+\item AI-powered optimization company tuning application, runtime and infrastructure parameters (Kubernetes, JVM, cloud, LLM serving) against performance and cost goals.
+\item \textbf{Akamas Vivo} (multi-tenant SaaS for continuous Kubernetes optimization, event-driven microservices on AWS): contributed to the extraction platform, i.e. the Java 21/Spring Boot orchestration service (task dispatching, merge sweeps, S3 storage, AsyncAPI contract and integration tests) and Python consumer pools processing tasks from \textbf{Amazon SQS} queues; built metric extractors for Prometheus, Datadog and Dynatrace and a ClickHouse dual-write pipeline.
+\item Developed features in the Vivo web application on PostgreSQL/SQLAlchemy (resource recommendations, workload health findings incl. JVM/.NET, HPA and node-group views), tested with pytest and Testcontainers; contributed to serverless tenant provisioning and billing services defined as code with AWS SAM/CloudFormation (Lambda, DynamoDB); managed GitOps deployments with \textbf{ArgoCD} (Helm and Kustomize overlays for dev/stage/prod and per-tenant environments, CI-driven image promotion); Scrum with Jira and GitLab CI.
+\item \textbf{AI inference performance optimization:} designed and ran 60+ Akamas optimization studies tuning vLLM serving (batching, KV cache, quantization, speculative decoding, kernels) and parallelism topologies on AWS EKS GPU clusters (up to NVIDIA H200): +45\% goodput under latency SLOs, $3.3\times$ concurrent users with KV-cache offload, $-74\%$ TTFT p95, $+25\%$ tokens/s per dollar.
+\item Led an on-site customer engagement optimizing a production LLM on 4$\times$ NVIDIA H200 (KServe): $+24\%$ concurrent sessions within latency SLOs, with ablation studies to isolate each parameter's contribution and analysis of production Prometheus data to identify bottlenecks.
+\item Built realistic load tests (NVIDIA AIPerf: multi-turn, agentic traces, open-loop ramps) and full-stack telemetry (Prometheus, DCGM, Kubernetes/PSI, network); profiled GPU kernels with NVIDIA Nsight.
+\item Provisioned AWS infrastructure as code: EKS clusters and GPU node groups declared with eksctl and versioned per study (EC2 Spot, Karpenter, EFA/NCCL multi-node networking, ECR), Kubernetes manifests templated for reproducible experiments; extended Akamas optimization packs with new GPU, Kubernetes and AWS cost metrics.
 \end{joblong}
 
-\begin{jobshort}{Junior Web Developer, Rc-info srl.}{Apr 2021 -- Apr 2022 / Italy}
-Supported company projects with full-stack web development, evolving features across client and server components.
-\end{jobshort}
+\begin{joblong}{Software Engineer, Elibra srl.}{May 2022 -- Jan 2026 / Italy}
+\item Legal-tech product company digitizing the legal profession: Knowledge Management, Business Intelligence \& Reporting, workflow automation, integrated accounting and PCT e-filing.
+\item Designed, developed and maintained modular backend microservices in Java 8/11 with Spring Boot, Maven and MySQL, integrating new features into the product suite with cross-functional Agile (Scrum) teams.
+\item Test-Driven Development with unit and integration tests (JUnit, Mockito) to keep coverage and reliability high; contributed to CI/CD pipelines for automated builds, deployments and reproducible releases.
+\item Full SDLC ownership: Git-based workflows, debugging, performance analysis and deployment; automated infrastructure with Ansible playbooks and reproducible scenario-based environments for development and testing.
+\end{joblong}
 
-\begin{jobshort}{iOS/Android Junior Developer, PlayTime Mobile \textregistered srl.}{Feb 2020 -- Aug 2020 / Italy}
-Collaborated on cross-platform mobile application development during internship.
-\end{jobshort}
-
-\begin{jobshort}{Junior Developer (Internship), Link-up srl.}{Dec 2018 -- Dec 2019 / Italy}
-Supported software development activities while learning company IT processes.
-\end{jobshort}
+\textbf{Earlier roles:} Junior Web Developer (full-stack), Rc-info srl. (Apr 2021 -- Apr 2022); iOS/Android Junior Developer (internship), PlayTime Mobile srl. (Feb -- Aug 2020); Junior Developer (internship), Link-up srl. (Dec 2018 -- Dec 2019).
   
 %Projects
 \section{Projects}
@@ -165,7 +160,7 @@ Supported software development activities while learning company IT processes.
 \end{itemize}
 
 \begin{itemize}[leftmargin=1.25em]
-    \item \href{https://huggingface.co/Lutifya/gpt-oss-20b-q5_0}{Fine-tuned GPT-OSS-20B (Q5	extunderscore0)}: Publicly released GGUF quantized on Q5\_0 enabling legal-domain inference on resource-constrained hardware.
+    \item \href{https://huggingface.co/Lutifya/gpt-oss-20b-q5_0}{Fine-tuned GPT-OSS-20B (Q5\textunderscore0)}: Publicly released GGUF quantized on Q5\_0 enabling legal-domain inference on resource-constrained hardware.
 \end{itemize}
 
 %----------------------------------------------------------------------------------------
@@ -182,11 +177,7 @@ Supported software development activities while learning company IT processes.
 %	CERTIFICATIONS
 %----------------------------------------------------------------------------------------
 \section{Certifications}
-\begin{itemize}[leftmargin=1.25em]
-    \item \href{https://coursera.org/share/aec0c33e4078ea80f916115e2572bdb6}{Continuous Integration and Continuous Delivery (CI/CD)} -- Coursera
-    \item \href{https://coursera.org/share/1d15aaff5ae64b83a43ced5178e2dcd5}{Developing AI Applications with Python and Flask} -- Coursera
-    \item \href{https://bestr.it/verify/T0PVX2HOKG}{Bbetween Lingue — English B2} -- BBetween Lingue
-\end{itemize}
+\href{https://coursera.org/share/aec0c33e4078ea80f916115e2572bdb6}{CI/CD} (Coursera) \ $|$ \ \href{https://coursera.org/share/1d15aaff5ae64b83a43ced5178e2dcd5}{Developing AI Applications with Python and Flask} (Coursera) \ $|$ \ \href{https://bestr.it/verify/T0PVX2HOKG}{English B2} (BBetween Lingue)
 
 %----------------------------------------------------------------------------------------
 %	PUBLICATIONS
@@ -202,12 +193,16 @@ Supported software development activities while learning company IT processes.
 %----------------------------------------------------------------------------------------
 \section{Skills}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
-Programming Languages &  \normalsize{\textbf{Experienced:} Java (8, 11), Python \quad \textbf{Familiar:} JavaScript, PHP, Bash, Scheme}\\
-AI / ML Libraries  &  \normalsize{PyTorch, Scikit-learn, Pandas, NumPy, Hugging Face Transformers, LangChain}\\  
-AI / ML Concepts & \normalsize{Natural Language Processing, Retrieval-Augmented Generation (RAG), LLM Fine-tuning, Vector Databases, Semantic Search}\\
-Frameworks \& Tools & \normalsize{Spring Boot, Maven, Git, Docker, CI/CD pipelines (automated builds and releases), Agile (Scrum), Jira}\\
-Testing \& TDD & \normalsize{TDD, Unit testing, Integration testing, JUnit, Mockito}\\
-Languages & \normalsize{\textbf{Native:} Italian \quad \textbf{Fluent:} English}\\
+Languages \& Backend &  \normalsize{\textbf{Experienced:} Java (8, 11, 21), Python, Bash \quad \textbf{Familiar:} JavaScript, PHP \quad Spring Boot, Maven, SQLAlchemy, Streamlit}\\
+Databases & \normalsize{MySQL, PostgreSQL, SQL, ClickHouse, Vector Databases}\\
+Cloud \& Kubernetes & \normalsize{AWS (EKS, EC2, SQS, Lambda, DynamoDB, S3, SAM, ECR, CloudWatch, EFA), event-driven microservices, Kubernetes, Karpenter, Docker}\\
+IaC \& GitOps & \normalsize{ArgoCD, Helm, Kustomize, eksctl, AWS SAM/CloudFormation, Ansible}\\
+Testing \& CI/CD & \normalsize{TDD, unit and integration testing, JUnit, Mockito, pytest, Testcontainers, GitLab CI, Git}\\
+Observability \& Perf. & \normalsize{Prometheus, Grafana, Datadog, OpenTelemetry, NVIDIA DCGM/Nsight, load testing, SLO-driven tuning}\\
+AI-Assisted Dev. & \normalsize{Claude Code (agentic workflows, custom skills, subagents, MCP)}\\
+AI / LLM & \normalsize{vLLM, KServe, LMCache, PyTorch, Hugging Face, LangChain, RAG, LLM fine-tuning (LoRA), quantization}\\
+Methodologies & \normalsize{Agile (Scrum), Jira}\\
+Languages & \normalsize{\textbf{Native:} Italian \quad \textbf{English:} B2 (upper-intermediate; good reading and listening comprehension of technical content)}\\
 \end{tabularx}
 
 %----------------------------------------------------------------------------------------

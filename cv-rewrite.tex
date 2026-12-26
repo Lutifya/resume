@@ -1,0 +1,212 @@
+\documentclass[a4paper,12pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	FONT
+%----------------------------------------------------------------------------------------
+
+% % fontspec allows you to use TTF/OTF fonts directly
+% \usepackage{fontspec}
+% \defaultfontfeatures{Ligatures=TeX}
+
+% % modified for ShareLaTeX use
+% \setmainfont[
+% SmallCapsFont = Fontin-SmallCaps.otf,
+% BoldFont = Fontin-Bold.otf,
+% ItalicFont = Fontin-Italic.otf
+% ]
+% {Fontin.otf}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip} 	
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections inspired by: 
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0,0.2,0.6}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{1em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+
+% job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty} 
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+% \begin{tabularx}{\linewidth}{ @{}X X@{} }
+% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
+% \raisebox{-0.05\height}\faGithub\ username \ | \
+% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
+% \end{tabularx}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{Stefano Quartuccio} \\[7.5pt]
+\href{https://github.com/Lutifya}{\raisebox{-0.05\height}\faGithub\ Lutifya} \ $|$ \ 
+\href{https://www.linkedin.com/in/stefanoquartuccio/}{\raisebox{-0.05\height}\faLinkedin\ stefanoquartuccio} \ $|$ \ 
+\href{https://www.google.com/maps/place/Cesate,+Italy}{\raisebox{-0.05\height}\faGlobe \ Cesate, Italy} \ $|$ \ 
+\href{mailto:stefano.quartuccio@outlook.com}{\raisebox{-0.05\height}\faEnvelope \ stefano.quartuccio@outlook.com} \ $|$ \ 
+\href{tel:+393756046195}{\raisebox{-0.05\height}\faMobile \ +39\,375\,604\,6195} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+% EXPERIENCE SECTIONS
+%----------------------------------------------------------------------------------------
+
+%Interests/ Keywords/ Summary
+\section{Summary}
+Backend engineer working in Java, Spring Boot and Python, with an MSc in Data Science. At Akamas I work on Vivo, our SaaS for optimizing Kubernetes workloads, and I tune LLM inference on GPU clusters, including on site with a customer. Before that I spent more than three years building legal software at Elibra.
+
+%Experience
+\section{Work Experience}
+
+\begin{joblong}{Software Engineer, Akamas}{Jan 2026 -- present / Milan, Italy}
+\item I work on the part of Akamas Vivo that collects customers' metrics: a Java 21/Spring Boot service that hands out tasks, and Python workers that pick them up from Amazon SQS.
+\item Built metric extractors for Prometheus, Datadog and Dynatrace, plus a dual-write pipeline to ClickHouse.
+\item Added features to the Vivo web app (PostgreSQL, SQLAlchemy): resource recommendations, JVM and .NET health findings, HPA and node-group views. Tested with pytest and Testcontainers.
+\item Contributed to tenant provisioning and billing on AWS Lambda and DynamoDB. I also manage ArgoCD deployments for dev, stage, prod and per-tenant environments, using Helm and Kustomize.
+\item Ran 60+ studies tuning vLLM on AWS EKS, on GPUs up to the NVIDIA H200. Results include 45\% more goodput within latency SLOs, $3.3\times$ the concurrent users with KV-cache offload, 74\% lower p95 time to first token, and 25\% more tokens/s per dollar.
+\item Led an on-site engagement for a customer serving an LLM in production on four H200s with KServe. The tuned setup handled 24\% more concurrent sessions within the latency SLOs, and ablation studies showed what each parameter contributed.
+\item Wrote load tests with NVIDIA AIPerf that mimic real traffic (multi-turn chats, agent traces, open-loop ramps) and profiled GPU kernels with Nsight.
+\item Set up the EKS clusters behind these studies with eksctl and Karpenter, including Spot instances and multi-node GPU networking (EFA/NCCL). Added GPU, Kubernetes and AWS cost metrics to Akamas optimization packs.
+\end{joblong}
+
+\begin{joblong}{Software Engineer, Elibra srl. (legal tech)}{May 2022 -- Jan 2026 / Italy}
+\item Built and maintained Java 8/11 microservices with Spring Boot and MySQL for a product suite covering knowledge management, reporting, workflow automation, accounting and PCT e-filing (Italy's electronic court filing).
+\item Worked test-first with JUnit and Mockito, and took changes from design through debugging to deployment.
+\item Wrote Ansible playbooks to recreate development and test environments for specific scenarios, and helped maintain the CI/CD pipelines.
+\end{joblong}
+
+\textbf{Earlier roles:} Junior Web Developer (full-stack), Rc-info srl. (Apr 2021 -- Apr 2022); iOS/Android Junior Developer (internship), PlayTime Mobile srl. (Feb -- Aug 2020); Junior Developer (internship), Link-up srl. (Dec 2018 -- Dec 2019).
+
+%Projects
+\section{Projects}
+
+\begin{itemize}[leftmargin=1.25em]
+    \item \textbf{Master's thesis, a semantic search engine for legal documents:} built a RAG system with multilingual E5 embeddings, a vector database and GPT-OSS 20B, which I fine-tuned with LoRA on synthetic data checked by humans. It was more accurate than the baseline systems.
+    \item \textbf{\href{https://huggingface.co/Lutifya/gpt-oss-20b-q5_0}{Fine-tuned GPT-OSS 20B on Hugging Face}:} published a quantized version (GGUF, Q5\_0) that runs on more modest hardware.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}l X@{}} 	
+2022 -- Oct 2025 & Master's Degree in Data Science, \textbf{University of Milano-Bicocca} \\ 
+
+2019 -- 2022 & Bachelor's Degree in Informatics, \textbf{University of Milano-Bicocca} \\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	CERTIFICATIONS
+%----------------------------------------------------------------------------------------
+\section{Certifications}
+\href{https://coursera.org/share/aec0c33e4078ea80f916115e2572bdb6}{CI/CD} (Coursera) \ $|$ \ \href{https://coursera.org/share/1d15aaff5ae64b83a43ced5178e2dcd5}{Developing AI Applications with Python and Flask} (Coursera) \ $|$ \ \href{https://bestr.it/verify/T0PVX2HOKG}{English B2} (BBetween Lingue)
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS
+%----------------------------------------------------------------------------------------
+% \section{Publications}
+% \begin{refsection}[citations.bib]
+% \nocite{*}
+% \printbibliography[heading=none]
+% \end{refsection}
+
+%----------------------------------------------------------------------------------------
+%	SKILLS
+%----------------------------------------------------------------------------------------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Languages & Java (8, 11, 21), Python, Bash, SQL; some JavaScript and PHP\\
+Backend \& data & Spring Boot, Maven, SQLAlchemy, PostgreSQL, MySQL, ClickHouse, DynamoDB, vector databases\\
+Cloud \& Kubernetes & AWS (EKS, EC2, SQS, Lambda, S3, ECR, CloudWatch), Kubernetes, Karpenter, Docker\\
+Infrastructure as code & ArgoCD, Helm, Kustomize, eksctl, AWS SAM/CloudFormation, Ansible\\
+Testing \& CI/CD & JUnit, Mockito, pytest, Testcontainers, TDD, GitLab CI, Git\\
+Observability & Prometheus, Grafana, Datadog, OpenTelemetry, NVIDIA DCGM and Nsight\\
+AI / LLM & vLLM, KServe, LMCache, PyTorch, Hugging Face, LangChain, RAG, LoRA, quantization, Claude Code\\
+Spoken languages & Italian (native), English (B2)\\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+
+\par\bigskip\hrule\bigskip
+
+\begin{center}
+    {\scriptsize I authorize the processing of my personal data pursuant to Article 13 of Legislative Decree 30 June 2003 n\textdegree{}196 -- ``Code regarding the protection of personal data'' and Article 13 of GDPR 679/16 -- ``European regulation on the protection of personal data''.}
+\end{center}
+
+
+\end{document}
